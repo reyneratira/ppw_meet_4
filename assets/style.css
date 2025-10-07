@@ -1,0 +1,140 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #fff;
+  color: #333;
+}
+
+/* Header */
+header {
+  background: #e0008a;
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 22px;
+}
+
+/* Navigation */
+nav {
+  justify-items: right;
+  background: #f7f7f7;
+  padding: 10px 20px;
+}
+nav ul {
+  display: flex;
+  list-style: none;
+}
+
+nav ul li {
+  margin-left: 20px;
+}
+
+nav ul li a {
+  color: #e0008a;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.4s;
+}
+
+nav ul li a:hover {
+  color: black;
+  text-decoration: underline;
+}
+
+/* Banner */
+.banner {
+  text-align: center;
+  padding: 40px 0;
+  font-size: 32px;
+  color: #c6007e;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+/* Main layout */
+main {
+  display: flex;
+  padding: 20px;
+  gap: 20px;
+}
+
+.produk {
+  flex: 3;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.produk-item {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+}
+
+.produk-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.produk-item p {
+  color: #e0008a;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* Rekomendasi */
+.rekomendasi {
+  flex: 1;
+  background: #fafafa;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.rekomendasi h3 {
+  color: #e0008a;
+  margin-bottom: 10px;
+}
+
+.rekomendasi img {
+  width: 100%;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+/* Footer */
+footer {
+  background: #f0f0f0;
+  display: flex;
+  justify-content: space-around;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+.footer-section h4 {
+  color: #e0008a;
+  margin-bottom: 10px;
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 5px;
+}
