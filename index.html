@@ -90,5 +90,155 @@
     </div>
   </footer>
 
+  <!-- Popup Modal -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="close">&times;</span>
+        <h2 id="modalTitle">Detail Produk</h2>
+      </div>
+      <div class="modal-body">
+        <div class="modal-product-info">
+          <img id="modalImage" src="" alt="Product Image" class="modal-image">
+          <div class="modal-details">
+            <h3 id="modalProductName">Nama Produk</h3>
+            <p id="modalProductPrice" class="modal-price">Harga</p>
+            <p id="modalProductDescription" class="modal-description">Deskripsi produk akan ditampilkan di sini.</p>
+            <div class="modal-actions">
+              <button class="btn-add-cart">Tambah ke Keranjang</button>
+              <button class="btn-buy-now">Beli Sekarang</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const modal = document.getElementById('productModal');
+      const span = document.getElementsByClassName('close')[0];
+      const produkItems = document.querySelectorAll('.produk-item');
+      const rekomendasiItem = document.querySelector('.rekomendasi');
+      
+      // Product data
+      const productData = {
+        'Washed': {
+          name: 'Washed',
+          price: '$200',
+          description: 'Pakaian berkualitas tinggi dengan desain washed yang trendy. Cocok untuk penggunaan sehari-hari dengan kenyamanan maksimal.',
+          image: 'assets/img/washed.jpg'
+        },
+        'Washed Graphic': {
+          name: 'Washed Graphic',
+          price: '$300',
+          description: 'Desain grafis unik dengan teknik washed yang memberikan tampilan vintage dan modern.',
+          image: 'assets/img/washed-2.jpg'
+        },
+        'Grafitti Pullover': {
+          name: 'Grafitti Pullover',
+          price: '$245',
+          description: 'Pullover dengan motif grafiti yang eye-catching. Perfect untuk style urban dan kasual.',
+          image: 'assets/img/grafitti-pullover.jpg'
+        },
+        'Reworked Baclava': {
+          name: 'Reworked Baclava',
+          price: '$310',
+          description: 'Desain baclava yang telah dirework dengan sentuhan modern dan fungsional.',
+          image: 'assets/img/rework-baclava.jpg'
+        },
+        'Washed Blue': {
+          name: 'Washed Blue',
+          price: '$220',
+          description: 'Varian biru dari koleksi washed dengan warna yang menenangkan dan stylish.',
+          image: 'assets/img/washed-blue.jpg'
+        },
+        'White Hoodie': {
+          name: 'White Hoodie',
+          price: '$150',
+          description: 'Hoodie putih klasik yang simpel namun elegan. Cocok untuk berbagai occasion.',
+          image: 'assets/img/white-hoodie.jpg'
+        },
+        'Reworked Nike': {
+          name: 'Reworked Nike',
+          price: '$369.00',
+          description: 'Kolaborasi eksklusif dengan desain Nike yang telah dirework untuk tampilan yang unik dan premium.',
+          image: 'assets/img/reworked-nike.jpg'
+        }
+      };
+
+      // Function to show modal
+      function showModal(productName) {
+        const product = productData[productName];
+        if (product) {
+          document.getElementById('modalProductName').textContent = product.name;
+          document.getElementById('modalProductPrice').textContent = product.price;
+          document.getElementById('modalProductDescription').textContent = product.description;
+          document.getElementById('modalImage').src = product.image;
+          document.getElementById('modalImage').alt = product.name;
+          modal.style.display = 'block';
+          document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+      }
+
+      // Function to hide modal
+      function hideModal() {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Restore scrolling
+      }
+
+      // Add click event to product items
+      produkItems.forEach(item => {
+        item.addEventListener('click', function() {
+          const productName = this.querySelector('span').textContent;
+          showModal(productName);
+        });
+        
+        // Add hover effect
+        item.style.cursor = 'pointer';
+      });
+
+      // Add click event to recommendation item
+      if (rekomendasiItem) {
+        rekomendasiItem.addEventListener('click', function() {
+          showModal('Reworked Nike');
+        });
+        rekomendasiItem.style.cursor = 'pointer';
+      }
+
+      // Close modal when clicking the X
+      span.onclick = function() {
+        hideModal();
+      }
+
+      // Close modal when clicking outside of it
+      window.onclick = function(event) {
+        if (event.target == modal) {
+          hideModal();
+        }
+      }
+
+      // Add action to cart and buy buttons
+      document.querySelector('.btn-add-cart').addEventListener('click', function() {
+        const productName = document.getElementById('modalProductName').textContent;
+        alert(`${productName} telah ditambahkan ke keranjang!`);
+        hideModal();
+      });
+
+      document.querySelector('.btn-buy-now').addEventListener('click', function() {
+        const productName = document.getElementById('modalProductName').textContent;
+        alert(`Proceeding to checkout for ${productName}`);
+        hideModal();
+      });
+
+      // Close modal with Escape key
+      document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+          hideModal();
+        }
+      });
+    });
+  </script>
+
 </body>
 </html>

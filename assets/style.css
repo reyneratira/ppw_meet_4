@@ -138,3 +138,196 @@ footer {
 .footer-section ul li {
   margin-bottom: 5px;
 }
+
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 5% auto;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-header {
+  background-color: #e0008a;
+  color: white;
+  padding: 20px;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.close {
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.close:hover,
+.close:focus {
+  color: #ccc;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.modal-product-info {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.modal-image {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #ddd;
+}
+
+.modal-details {
+  flex: 1;
+}
+
+.modal-details h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.modal-price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #e0008a;
+  margin-bottom: 15px;
+}
+
+.modal-description {
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #666;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-add-cart,
+.btn-buy-now {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.btn-add-cart {
+  background-color: #f0f0f0;
+  color: #333;
+  border: 2px solid #e0008a;
+}
+
+.btn-add-cart:hover {
+  background-color: #e0008a;
+  color: white;
+}
+
+.btn-buy-now {
+  background-color: #e0008a;
+  color: white;
+}
+
+.btn-buy-now:hover {
+  background-color: #c6007e;
+}
+
+/* Hover effects for product items */
+.produk-item:hover,
+.rekomendasi:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+/* Dark mode styles for modal */
+body.dark-mode .modal-content {
+  background-color: #2a2a2a;
+  color: #f0f0f0;
+}
+
+body.dark-mode .modal-details h3 {
+  color: #f0f0f0;
+}
+
+body.dark-mode .modal-description {
+  color: #ccc;
+}
+
+body.dark-mode .btn-add-cart {
+  background-color: #444;
+  color: #f0f0f0;
+  border-color: #e0008a;
+}
+
+/* Responsive design for modal */
+@media (max-width: 768px) {
+  .modal-product-info {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .modal-image {
+    width: 100%;
+    max-width: 250px;
+    margin: 0 auto;
+  }
+  
+  .modal-actions {
+    justify-content: center;
+  }
+}
